@@ -1,52 +1,132 @@
-# 01 - Introduction to Maven
+# Maven – Introduction, Project Structure & Build Process
 
-## What is Maven?
+## 1. What is Maven?
 
-**Apache Maven** is a build automation and project management tool commonly used with Java.
+**Apache Maven** is a tool that helps Java developers manage project dependencies and build their projects.
 
-A Java project needs more than source code. It may need external libraries, compilation, tests, and packaging. Maven helps manage these tasks consistently.
-
-Think of Maven as a project assistant: you describe your project and its dependencies, then Maven performs the requested build steps.
-
-## Why do Java developers use Maven?
-
-Imagine a banking application that connects to PostgreSQL. The project needs a PostgreSQL JDBC driver.
-
-Without a dependency manager, you might download the JAR manually, add it to the project, and repeat this when the library changes.
-
-With Maven, you declare the library in `pom.xml`. Maven downloads it from a configured repository and makes it available to your project.
-
-Maven also helps you:
-- Use a standard folder structure.
-- Keep dependency versions in one place.
-- Compile the project consistently.
+Maven can:
+- Download and manage external libraries (dependencies).
+- Compile Java code.
 - Run automated tests.
 - Package the application.
 
-## What Maven does and does not do
+Maven uses the `pom.xml` file to manage project configuration and dependencies.
 
-| Maven does | Maven does not |
+**Remember:** Maven helps build a Java project; it does not replace Java.
+
+## 2. Maven Project Structure
+
+Maven uses a standard folder structure so developers and tools can understand a project easily.
+
+```text
+my-app/
+├── pom.xml
+├── src/
+│   ├── main/
+│   │   ├── java/       → Application Java code
+│   │   └── resources/  → Application resource files
+│   └── test/
+│       ├── java/       → Test code
+│       └── resources/  → Files used by tests
+└── target/             → Generated build results
+```
+
+- `pom.xml` → Maven project configuration.
+- `src/main/java` → Where we write the application.
+- `src/test/java` → Where we write tests.
+- `target/` → Where Maven stores generated files. Maven creates it when needed.
+
+**Example:** In a banking project, `Account.java` belongs in `src/main/java`, while `AccountTest.java` belongs in `src/test/java`.
+
+## 3. Java Compilation
+
+Java code follows this process:
+
+```text
+.java source code → Java compiler → .class bytecode → JVM → Program runs
+```
+
+- `.java` → The source code we write.
+- Java compiler (`javac`) → Converts source code into bytecode.
+- `.class` → The compiled bytecode.
+- JVM → Executes the bytecode.
+
+**Why bytecode?** The same Java bytecode can run on different operating systems when a compatible JVM is available.
+
+**Important:** `compile` creates bytecode; it does not run your application.
+
+## 4. Maven Build Commands
+
+| Command | What it does |
 |---|---|
-| Manage project dependencies | Replace Java |
-| Compile Java source code | Teach Java syntax |
-| Run configured tests | Guarantee that code is correct |
-| Package build output | Replace your IDE |
-| Coordinate build plugins | Replace your database |
+| `clean` | Deletes the previous `target/` folder and its generated files. |
+| `compile` | Compiles application code from `src/main/java`. |
+| `test` | Compiles test code and runs the tests you have written. |
+| `package` | Packages the application into a JAR file (when the project is configured for JAR packaging). |
 
-## Important terms
+### Important points
 
-- **Build:** Preparing a project, for example compiling and packaging it.
-- **Dependency:** An external library your project needs.
-- **Repository:** A place where Maven can find dependencies and plugins.
-- **Plugin:** A component that provides a Maven task.
-- **Artifact:** A build output, such as a JAR file.
+- `clean` does not delete your source code in `src/`.
+- You write the test cases; Maven runs them and reports whether they pass or fail.
+- Tests do not prove that a program has no bugs; they check the behavior covered by your tests.
+- `mvn package` runs the earlier required build phases too, including compilation and tests, unless tests are skipped or the build is otherwise configured differently.
 
-## Maven and IntelliJ IDEA
+## 5. What is inside `target/`?
 
-IntelliJ IDEA can create and open Maven projects. It can download dependencies and run lifecycle tasks. Learning the terminal commands helps you understand what the IDE is doing.
+The contents depend on which build steps have run. For example:
 
-## Key takeaway
+```text
+target/
+├── classes/          → Compiled application classes
+├── test-classes/     → Compiled test classes
+├── surefire-reports/ → Test reports (when Surefire runs)
+└── my-app-1.0.jar    → Packaged JAR (after package)
+```
 
-Maven manages the build of a Java project and its external libraries. It does not replace Java; it makes Java projects easier to build and maintain.
+## 6. What is a JAR?
 
-**Priority: MUST** understand this before learning Maven configuration.
+**JAR** means **Java Archive**. Think of it as a container that can hold:
+
+- Compiled `.class` files (bytecode).
+- Application resources.
+- `META-INF/` information, such as the manifest.
+
+**Benefit:** A JAR puts many project files into one file, making the application or library easier to distribute.
+
+**Note:** Not every JAR can be started by double-clicking or with `java -jar`. To run it that way, it needs an appropriate main-class entry and any required dependencies must be available.
+
+## 7. The Build Process
+
+```text
+Write Java code and tests
+          ↓
+clean   → Remove old build output
+          ↓
+compile → Create application .class files
+          ↓
+test    → Run your written tests
+          ↓
+package → Create the JAR
+```
+
+You can run the full sequence with:
+
+```bash
+mvn clean package
+```
+
+## Quick Revision
+
+- **Maven** → Manages dependencies and the build process.
+- **pom.xml** → Maven configuration.
+- **src/main/java** → Application code.
+- **src/test/java** → Test code.
+- **target/** → Generated build output.
+- **.java** → Source code.
+- **.class** → Bytecode executed by the JVM.
+- **clean** → Removes old build output.
+- **compile** → Compiles application code.
+- **test** → Runs the tests you wrote.
+- **package** → Creates the JAR.
+
+**Main idea:** You write the Java code and tests. Maven builds the project, the compiler creates bytecode, and the JVM executes that bytecode.
