@@ -87,9 +87,10 @@ target/
 
 **JAR** means **Java Archive**. Think of it as a container that can hold:
 
-- Compiled `.class` files (bytecode).
-- Application resources.
-- `META-INF/` information, such as the manifest.
+It can contain:
+- .class files → Compiled Java code.
+- Resources → Images, configuration files, etc.
+- META-INF/ → Information about the JAR file.
 
 **Benefit:** A JAR puts many project files into one file, making the application or library easier to distribute.
 
