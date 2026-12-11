@@ -13,12 +13,11 @@ Maven does not replace Java. It manages the work around a Java project.
 ## Learning path
 
 1. [Introduction to Maven](01-Introduction/README.md)
-2. [Maven project structure](02-Project-Structure/README.md)
-3. [Understanding pom.xml](03-pom-xml/README.md)
-4. [Dependencies](04-Dependencies/README.md)
-5. [Maven lifecycle](05-Maven-Lifecycle/README.md)
-6. [Useful Maven commands](06-Maven-Commands/README.md)
-7. [Maven plugins](07-Maven-Plugins/README.md)
+2. [Understanding pom.xml](02-pom-xml/README.md)
+3. [Dependencies](03-Dependencies/README.md)
+4. [Maven lifecycle](04-Maven-Lifecycle/README.md)
+5. [Useful Maven commands](05-Maven-Commands/README.md)
+6. [Maven plugins](06-Maven-Plugins/README.md)
 
 ## What you should know first
 
